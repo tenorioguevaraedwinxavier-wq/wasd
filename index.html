@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atributos Comunicables de Dios</title>
+  <!-- Font Awesome (opcional pero da mejor estilo a los íconos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f9f6f0 0%, #f0ebe1 100%);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 2rem 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      max-width: 880px;
+      width: 100%;
+      background: rgba(255, 247, 240, 0.85);
+      backdrop-filter: blur(2px);
+      border-radius: 48px 48px 32px 32px;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.08);
+      padding: 2.5rem 2.2rem;
+      border: 1px solid rgba(255, 215, 175, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    /* encabezado con corona y abrazo */
+    .header-icon {
+      font-size: 2.4rem;
+      letter-spacing: 6px;
+      color: #a67c4a;
+      text-shadow: 0 2px 6px rgba(166, 124, 74, 0.2);
+      margin-bottom: 0.25rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #3d2c1e;
+      margin-top: 0.2rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.5px;
+      border-left: 6px solid #b58a5f;
+      padding-left: 1rem;
+      display: inline-block;
+      background: linear-gradient(135deg, #3d2c1e, #6b4f34);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subhead {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #5b4633;
+      margin-top: -0.25rem;
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .subhead i {
+      color: #b58a5f;
+      font-size: 1.5rem;
+    }
+
+    .definition-box {
+      background: #f1e7db;
+      padding: 1.4rem 1.8rem;
+      border-radius: 30px;
+      margin-bottom: 2.5rem;
+      border-left: 8px solid #b58a5f;
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.6), 0 6px 14px rgba(90, 60, 30, 0.08);
+    }
+
+    .definition-box h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #3d2c1e;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.5rem;
+    }
+
+    .definition-box h2 i {
+      color: #a67c4a;
+    }
+
+    .definition-box p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #2d241b;
+      font-weight: 400;
+    }
+
+    /* grid de atributos */
+    .attributes-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      margin: 2.2rem 0 2.8rem;
+    }
+
+    .attr-item {
+      background: rgba(255, 248, 240, 0.7);
+      backdrop-filter: blur(2px);
+      border-radius: 28px;
+      padding: 1.2rem 1.8rem 1.2rem 1.8rem;
+      box-shadow: 0 4px 12px rgba(90, 60, 30, 0.06);
+      border: 1px solid #ede3d6;
+      transition: 0.2s;
+    }
+
+    .attr-item:hover {
+      background: #fffaf3;
+      border-color: #dac2ab;
+      box-shadow: 0 10px 20px -10px rgba(120, 80, 40, 0.15);
+      transform: scale(1.005);
+    }
+
+    .attr-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #3d2c1e;
+      margin-bottom: 0.25rem;
+    }
+
+    .attr-title i {
+      color: #b58a5f;
+      font-size: 1.6rem;
+      width: 2rem;
+      text-align: center;
+    }
+
+    .attr-verse {
+      font-style: italic;
+      color: #735f4a;
+      font-weight: 500;
+      background: #f1e7db;
+      padding: 0.1rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      font-size: 1rem;
+      margin: 0.1rem 0 0.4rem 0;
+      letter-spacing: 0.2px;
+      border-left: 2px solid #b58a5f;
+    }
+
+    .attr-desc {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #2d241b;
+      margin: 0.4rem 0 0.2rem 0;
+      font-weight: 400;
+    }
+
+    .attr-reflection {
+      margin-top: 0.3rem;
+      background: #faf3ea;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      color: #4d3a29;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #e8dacb;
+    }
+
+    .attr-reflection i {
+      color: #b58a5f;
+      font-size: 0.9rem;
+    }
+
+    .conclusion {
+      background: #e8dbce;
+      border-radius: 32px;
+      padding: 1.8rem 2rem;
+      margin: 2.2rem 0 2rem;
+      border-left: 8px solid #a67c4a;
+      box-shadow: inset 0 1px 4px rgba(255, 244, 230, 0.7);
+    }
+
+    .conclusion h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #2d1f13;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 0.5rem;
+    }
+
+    .conclusion p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #2d241b;
+      margin-bottom: 0.8rem;
+    }
+
+    .conclusion .verse {
+      font-style: italic;
+      background: #f9f0e6;
+      padding: 0.2rem 1.4rem;
+      border-radius: 60px;
+      display: inline-block;
+      font-weight: 500;
+      color: #4d3a29;
+    }
+
+    .hashtag {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #6b4f34;
+      background: #ede3d6;
+      padding: 0.3rem 1.8rem;
+      border-radius: 60px;
+      display: inline-block;
+      margin-top: 0.25rem;
+      letter-spacing: 1px;
+    }
+
+    .footer-pastor {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2px dashed #dac2ab;
+      padding-top: 1.5rem;
+      margin-top: 1.2rem;
+      gap: 16px;
+    }
+
+    .pastor-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #3d2c1e;
+    }
+
+    .pastor-left i {
+      font-size: 2rem;
+      color: #a67c4a;
+    }
+
+    .pastor-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 1rem;
+      color: #4d3a29;
+      background: #f1e7db;
+      padding: 0.3rem 1.2rem 0.3rem 1.2rem;
+      border-radius: 60px;
+    }
+
+    .pastor-right i {
+      color: #b58a5f;
+      font-size: 1.2rem;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 1.8rem 1.2rem; }
+      h1 { font-size: 2rem; padding-left: 0.8rem; }
+      .attr-title { font-size: 1.3rem; }
+      .footer-pastor { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* detalles extra */
+    .fa-regular, .fas, .far, .fab {
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.05));
+    }
+    .crown-emoji {
+      font-size: 2rem;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  
+  <!-- 👑🫂 Los Atributos Comunicables de Dios -->
+  <div class="header-icon">
+    👑🫂
+  </div>
+  <h1>Los Atributos Comunicables de Dios</h1>
+  
+  <!-- subtítulo con interrogante -->
+  <div class="subhead">
+    <i class="fas fa-question-circle"></i> ¿Qué son los atributos comunicables?
+  </div>
+
+  <!-- definición -->
+  <div class="definition-box">
+    <h2><i class="fas fa-share-alt"></i> Atributos comunicables</h2>
+    <p>Los atributos comunicables son aquellas perfecciones divinas que Dios comparte, en cierta medida, con los seres humanos creados a Su imagen. Aunque nunca los poseemos de manera perfecta como Dios, el Espíritu Santo obra en nosotros para reflejarlos cada vez más.</p>
+  </div>
+
+  <!-- lista de atributos -->
+  <div class="attributes-grid">
+    
+    <!-- 1. Amor -->
+    <div class="attr-item">
+      <div class="attr-title"><i class="fas fa-heart"></i> 1. El Amor de Dios</div>
+      <div class="attr-verse">“Dios es amor.” (1 Juan 4:8)</div>
+      <div class="attr-desc">El amor es uno de los atributos más conocidos de Dios. Su amor es santo, sacrificial y eterno. Los creyentes son llamados a amar a Dios y al prójimo como evidencia de una vida transformada.</div>
+      <div class="attr-reflection"><i class="fas fa-comment-dots"></i> Reflexión: El amor verdadero no busca su propio beneficio, sino la gloria de Dios y el bienestar de los demás.</div>
+    </div>
+
+    <!-- 2. Santidad -->
+    <div class="attr-item">
+      <div class="attr-title"><i class="fas fa-hands-praying"></i> 2. La Santidad de Dios</div>
+      <div class="attr-verse">“Sed santos, porque yo soy santo.” (1 Pedro 1:16)</div>
+      <div class="attr-desc">La santidad significa que Dios está separado de todo pecado y es absolutamente puro. Los creyentes son llamados a reflejar esa santidad en su conducta diaria.</div>
+      <div class="attr-reflection"><i class="fas fa-comment-dots"></i> Reflexión: La santidad no es perfección humana, sino una vida apartada para Dios.</div>
+    </div>
+
+    <!-- 3. Misericordia -->
+    <div class="attr-item">
+      <div class="attr-title"><i class="fas fa-hand-holding-heart"></i> 3. La Misericordia de Dios</div>
+      <div class="attr-verse">“Misericordioso y clemente es Jehová.” (Salmo 103:8)</div>
+      <div class="attr-desc">Dios muestra compasión hacia quienes no merecen su favor. De la misma manera, los creyentes deben ser misericordiosos con otros.</div>
+      <div class="attr-reflection"><i class="fas fa-comment-dots"></i> Reflexión: Quien ha recibido misericordia de Dios debe extender misericordia a los demás.</div>
+    </div>
+
+    <!-- 4. Gracia -->
+    <div class="attr-item">
+      <div class="attr-title"><i class="fas fa-gift"></i> 4. La Gracia de Dios</div>
+      <div class="attr-verse">“Porque por gracia sois salvos por medio de la fe.” (Efesios 2:8)</div>
+      <div class="attr-desc">La gracia es el favor inmerecido de Dios hacia pecadores. Esta gracia transforma la vida y capacita para vivir en obediencia.</div>
+      <div class="attr-reflection"><i class="fas fa-comment-dots"></i> Reflexión: Todo lo que somos y tenemos proviene de la gracia divina.</div>
+    </div>
+
+    <!-- 5. Justicia -->
+    <div class="attr-item">
+      <div class="attr-title"><i class="fas fa-scale-balanced"></i> 5. La Justicia de Dios</div>
+      <div class="attr-verse">“Justo es Jehová en todos sus caminos.” (Salmo 145:17)</div>
+      <div class="attr-desc">Dios siempre actúa conforme a Su carácter perfecto. Los creyentes son llamados a practicar la justicia y la rectitud.</div>
+      <div class="attr-reflection"><i class="fas fa-comment-dots"></i> Reflexión: La justicia bíblica comienza cuando sometemos nuestra vida a la voluntad de Dios.</div>
+    </div>
+
+    <!-- 6. Verdad -->
+    <div class="attr-item">
+      <div class="attr-title"><i class="fas fa-book-bible"></i> 6. La Verdad de Dios</div>
+      <div class="attr-verse">“Tu palabra es verdad.” (Juan 17:17)</div>
+      <div class="attr-desc">Dios es completamente verdadero y fiel. En una cultura llena de engaño, los cristianos deben reflejar honestidad e integridad.</div>
+      <div class="attr-reflection"><i class="fas fa-comment-dots"></i> Reflexión: La verdad no es una opinión; tiene su fundamento en Dios mismo.</div>
+    </div>
+
+    <!-- 7. Bondad -->
+    <div class="attr-item">
+      <div class="attr-title"><i class="fas fa-seedling"></i> 7. La Bondad de Dios</div>
+      <div class="attr-verse">“Bueno es Jehová para con todos.” (Salmo 145:9)</div>
+      <div class="attr-desc">La bondad de Dios se manifiesta en Su cuidado constante por Su creación.</div>
+      <div class="attr-reflection"><i class="fas fa-comment-dots"></i> Reflexión: La bondad cristiana es una expresión visible del carácter de Cristo.</div>
+    </div>
+
+    <!-- 8. Paciencia -->
+    <div class="attr-item">
+      <div class="attr-title"><i class="fas fa-clock"></i> 8. La Paciencia de Dios</div>
+      <div class="attr-verse">“El Señor es paciente para con nosotros.” (2 Pedro 3:9)</div>
+      <div class="attr-desc">Dios soporta con paciencia la rebelión humana y da oportunidad para el arrepentimiento.</div>
+      <div class="attr-reflection"><i class="fas fa-comment-dots"></i> Reflexión: La paciencia refleja confianza en los tiempos perfectos de Dios.</div>
+    </div>
+  </div>
+
+  <!-- Conclusión -->
+  <div class="conclusion">
+    <h3><i class="fas fa-thought-bubble" style="color: #a67c4a;"></i> Conclusión</h3>
+    <p>Los atributos comunicables nos recuerdan que la salvación no solo nos libra del pecado, sino que nos transforma para reflejar el carácter de Cristo. Cuanto más conocemos a Dios, más debemos parecernos a Él.</p>
+    <div class="verse">“Por tanto, sed imitadores de Dios como hijos amados.” (Efesios 5:1)</div>
+    <div class="hashtag"><i class="fas fa-hashtag"></i> AtributosDeDios</div>
+  </div>
+
+  <!-- Pastor y ministerio -->
+  <div class="footer-pastor">
+    <div class="pastor-left">
+      <i class="fas fa-user-tie"></i> 
+      <span>✍🏿🧑🏿‍✈️ Pastor Romel Tenorio M.</span>
+    </div>
+    <div class="pastor-right">
+      <i class="fas fa-people-arrows"></i> 
+      <span>🫶🏿 Lider del Ministerio Cristiano Internacional Policías 🚔 de Jesucristo Rey 👑.</span>
+    </div>
+  </div>
+  
+  <!-- pequeño detalle final (opcional) -->
+  <div style="margin-top: 0.8rem; font-size: 0.9rem; color: #9b846d; text-align: right; border-top: 1px solid #e0cfbe; padding-top: 0.8rem; letter-spacing: 1px;">
+    <i class="fas fa-crown" style="color: #b58a5f;"></i> Soli Deo Gloria
+  </div>
+</div>
+</body>
+</html>
